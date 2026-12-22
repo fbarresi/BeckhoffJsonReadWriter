@@ -1,6 +1,6 @@
 # BeckhoffJsonReadWriter
 
-[![Build status](https://ci.appveyor.com/api/projects/status/kn6dww5nf5r0patw?svg=true)](https://ci.appveyor.com/project/fbarresi/beckhoffjsonreadwriter)
+[![Build and release](https://github.com/fbarresi/BeckhoffJsonReadWriter/actions/workflows/build.yml/badge.svg)](https://github.com/fbarresi/BeckhoffJsonReadWriter/actions/workflows/build.yml)
 ![Licence](https://img.shields.io/github/license/fbarresi/BeckhoffJsonReadWriter.svg)
 ![GitHub All Releases](https://img.shields.io/github/downloads/fbarresi/BeckhoffJsonReadWriter/total)
 
