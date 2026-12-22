@@ -1,0 +1,32 @@
+name: Pull request build
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    # windows-2022 ships with the WiX Toolset v3 required by TFU003.Setup
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: microsoft/setup-msbuild@v2
+
+      - name: Restore
+        run: msbuild TFU003\TFU003\TFU003.csproj /t:Restore /p:Configuration=Release
+
+      - name: Build TFU003
+        run: msbuild TFU003\TFU003\TFU003.csproj /p:Configuration=Release
+
+      - name: Build TFU003.Setup
+        run: msbuild TFU003\TFU003.Setup\TFU003.Setup.wixproj /p:Configuration=Release /p:Platform=x86
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TFU003-pr
+          path: |
+            TFU003/TFU003.Setup/bin/**/TFU003_JsonReadWriter.msi
+            Libraries/*.library
